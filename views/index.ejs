@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Kokum Oragnic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Titan+One&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="styles/main.css">
+
+</head>
+
+<body>
+  <div class="product-container">
+     <% products.forEach(product => { %>
+      <a href="/products/<%= product.id %>" style="text-decoration: none; color: inherit;"> 
+        <div class="product-card">
+          <img src="<%= product.image %>" alt="product image" class="product-image">
+          <h3><%= product.title %></h3>           
+          <p><strong>$<%= product.price %></strong></p>
+          <p><strong>Ratings:</strong><%= product.rating.rate %> ⭐ (<%= product.rating.count %>)</p>
+        </div>
+      </a>  
+    <% });  %> 
+  </div>
+</body>
+
+</html>
